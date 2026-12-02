@@ -2,38 +2,50 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>parent-checkbox.ts</title>
-<link rel="stylesheet" href="./index.css">
+<title>Parent Checkbox</title>
+<link href="./index.css" rel="stylesheet" >
 </head>
 <body>
 <fieldset class="checkbox-mixed">
-  <label><input aria-controls="cond1 cond2 cond3 cond4" data-parent-checkbox type="checkbox">Select ingredients</label>
+  <label><input aria-controls="c11 c12 c13 c14" data-parent-checkbox type="checkbox">Select ingredients</label>
   <ul class="checkboxes">
-    <li><label><input type="checkbox" id="cond1">Cheese</label></li>
-    <li><label><input type="checkbox" id="cond2" checked>Mushrooms</label></li>
-    <li><label><input type="checkbox" id="cond3">Olives</label></li>
-    <li><label><input type="checkbox" id="cond4">Chicken</label></li>
+    <li><label><input id="c11" type="checkbox">Cheese</label></li>
+    <li><label><input checked id="c12" type="checkbox">Mushrooms</label></li>
+    <li><label><input id="c13" type="checkbox">Olives</label></li>
+    <li><label><input id="c14" type="checkbox">Chicken</label></li>
   </ul>
 </fieldset>
 <br><br>
 <fieldset class="checkbox-mixed">
-  <label><input aria-controls="cond21 cond22 cond23 cond24 cond25 cond26 cond27 cond28" data-parent-checkbox type="checkbox">Select ingredients</label>
+  <label><input aria-controls="c21 c22 c23 c24 c25 c26 c27 c28" data-parent-checkbox type="checkbox">Select ingredients</label>
   <ul class="checkboxes">
-    <li><label><input type="checkbox" id="cond21">Cheese</label></li>
-    <li><label><input type="checkbox" id="cond22">Mushrooms</label></li>
-    <li><label><input type="checkbox" id="cond23">Olives</label></li>
-    <li><label><input type="checkbox" id="cond24">Chicken</label></li>
-    <li><label><input type="checkbox" id="cond25">Cheese</label></li>
-    <li><label><input type="checkbox" id="cond26">Mushrooms</label></li>
-    <li><label><input type="checkbox" id="cond27">Olives</label></li>
-    <li><label><input type="checkbox" id="cond28">Chicken</label></li>
+    <li><label><input id="c21" type="checkbox">Cheese</label></li>
+    <li><label><input id="c22" type="checkbox">Mushrooms</label></li>
+    <li><label><input id="c23" type="checkbox">Olives</label></li>
+    <li><label><input id="c24" type="checkbox">Chicken</label></li>
+    <li><label><input id="c25" type="checkbox">Cheese</label></li>
+    <li><label><input id="c26" type="checkbox">Mushrooms</label></li>
+    <li><label><input id="c27" type="checkbox">Olives</label></li>
+    <li><label><input id="c28" type="checkbox">Chicken</label></li>
   </ul>
 </fieldset>
+<div class="spacer"></div>
+<button class="cleanup-or-destroy" type="button">Destroy all parent checkbox</button>
 <script type="module">
 import { ParentCheckbox } from 'https://esm.sh/@y14e/parent-checkbox';
 
-document.querySelectorAll('[data-parent-checkbox]').forEach((element) => {
-  new ParentCheckbox(element);
+const checkboxes = [];
+
+for (const checkbox of document.querySelectorAll('[data-parent-checkbox]')) {
+  checkboxes.push(new ParentCheckbox(checkbox));
+}
+
+const destroy = document.querySelector('.cleanup-or-destroy');
+
+destroy.addEventListener('click', () => {
+  checkboxes.map((c) => c.destroy());
+  destroy.disabled = true;
+  destroy.textContent = 'Destroyed';
 });
 </script>
 </body>

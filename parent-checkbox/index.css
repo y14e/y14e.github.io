@@ -1,4 +1,4 @@
-@import '//y14e.github.io/common/stylesheets/common.css';
+@import "//y14e.github.io/common/stylesheets/common.css";
 
 .checkbox-mixed {
   user-select: none;
@@ -27,7 +27,7 @@
     &::before,
     &::after {
       aspect-ratio: 1;
-      content: '';
+      content: "";
       grid-area: 1 / 1;
     }
     &::before {
@@ -46,7 +46,16 @@
         background: currentColor;
       }
       &::after {
-        clip-path: polygon(0 50%, 20% 50%, 32.5% 72.5%, 35% 75%, 80% 0, 100% 0, 40% 100%, 30% 100%);
+        clip-path: polygon(
+          0 50%,
+          20% 50%,
+          32.5% 72.5%,
+          35% 75%,
+          80% 0,
+          100% 0,
+          40% 100%,
+          30% 100%
+        );
         opacity: 1;
       }
     }
