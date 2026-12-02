@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>machine-translation.ts</title>
-<link rel="stylesheet" href="./index.css">
+<link href="./index.css" rel="stylesheet" >
 </head>
 <body>
 <p>Let’s translate!</p>
 <p>翻訳してみましょう!</p>
 <script type="module">
-import { detectMachineTranslation } from './machine-translation.js';
+import { detectMachineTranslation } from './index.js';
 
 window.addEventListener('machinetranslationdetected', () => {
   alert('Machine translation detected!');
