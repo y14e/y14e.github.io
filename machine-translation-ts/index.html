@@ -8,14 +8,24 @@
 <body>
 <p>Let’s translate!</p>
 <p>翻訳してみましょう!</p>
+<div class="spacer"></div>
+<button class="cleanup-or-destroy" type="button">Destroy machine translation detector</button>
 <script type="module">
 import { detectMachineTranslation } from './index.js';
+
+const cleanup = detectMachineTranslation();
 
 window.addEventListener('machinetranslationdetected', () => {
   alert('Machine translation detected!');
 });
 
-detectMachineTranslation();
+const destroy = document.querySelector('.cleanup-or-destroy');
+
+destroy.addEventListener('click', () => {
+  cleanup();
+  destroy.disabled = true;
+  destroy.textContent = 'Destroyed';
+});
 </script>
 </body>
 </html>
