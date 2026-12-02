@@ -59,13 +59,13 @@ for (const host of document.querySelectorAll('.host')) {
   cleanups.push(createPortal(host, container));
 }
 
-for (const [i, button] of document.querySelectorAll('.cleanup-or-destroy').entries()) {
+document.querySelectorAll('.cleanup-or-destroy').forEach((button, i) => {
   button.addEventListener('click', () => {
     cleanups[i]();
     button.disabled = true;
     button.textContent = 'Cleaned up';
   });
-}
+});
 </script>
 </body>
 </html>
