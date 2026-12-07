@@ -1,4 +1,4 @@
-@import '//y14e.github.io/common/stylesheets/common.css';
+@import "//y14e.github.io/common/stylesheets/common.css";
 
 .menu {
   align-items: start;
@@ -36,23 +36,23 @@
     aspect-ratio: 1;
     background-color: currentColor;
     clip-path: polygon(0 30%, 25% 30%, 50% 55%, 75% 30%, 100% 30%, 50% 80%);
-    content: '';
+    content: "";
     width: 1rem;
   }
-  &[aria-expanded='true'] {
+  &[aria-expanded="true"] {
     background-color: #000;
     color: #fff;
   }
-  &:is([disabled], [tabindex='-1']) {
+  &:is([disabled], [tabindex="-1"]) {
     background-color: rgb(0 0 0 / 0.1);
     color: rgb(0 0 0 / 0.35);
   }
-  &:not([aria-expanded='true']):hover {
+  &:not([aria-expanded="true"]):hover {
     background-color: rgb(0 0 0 / 0.3);
   }
 }
 
-[role='menu'] {
+[role="menu"] {
   background-color: #fff;
   border-radius: 0.4rem;
   box-shadow:
@@ -75,7 +75,7 @@
   }
 }
 
-[role^='menuitem'] {
+[role^="menuitem"] {
   border-radius: 0.4rem;
   cursor: pointer;
   display: block;
@@ -96,7 +96,7 @@
       aspect-ratio: 1;
       background-color: currentColor;
       clip-path: polygon(30% 0%, 80% 50%, 30% 100%, 30% 75%, 55% 50%, 30% 25%);
-      content: '';
+      content: "";
       width: 1rem;
     }
   }
@@ -106,32 +106,41 @@
   &:hover {
     background-color: rgb(0 0 0 / 0.1);
   }
-  &[aria-expanded='true'] {
+  &[aria-expanded="true"] {
     background-color: rgb(0 0 0 / 0.1);
   }
 }
 
-:is([role='menuitemcheckbox'], [role='menuitemradio']) {
+:is([role="menuitemcheckbox"], [role="menuitemradio"]) {
   align-items: center;
   display: flex;
   gap: 0.8rem;
   &::before {
     aspect-ratio: 1;
     background-color: currentColor;
-    content: '';
+    content: "";
     opacity: 0;
     width: 1rem;
   }
-  &[aria-checked='true']::before {
+  &[aria-checked="true"]::before {
     opacity: 1;
   }
 }
 
-[role='menuitemcheckbox']::before {
-  clip-path: polygon(0 50%, 20% 50%, 32.5% 72.5%, 35% 75%, 80% 0, 100% 0, 40% 100%, 30% 100%);
+[role="menuitemcheckbox"]::before {
+  clip-path: polygon(
+    0 50%,
+    20% 50%,
+    32.5% 72.5%,
+    35% 75%,
+    80% 0,
+    100% 0,
+    40% 100%,
+    30% 100%
+  );
 }
 
-[role='menuitemradio']::before {
+[role="menuitemradio"]::before {
   clip-path: circle(30%);
 }
 
@@ -153,10 +162,7 @@ hr {
   [data-portaled] > & {
     visibility: visible;
   }
-  [data-menu-placement^='top'] & {
+  [data-menu-placement^="top"] & {
     box-shadow: -0.1rem -0.1rem 0.1rem rgb(0 0 0 / 0.2);
-  }
-  :is([data-menu-placement^='left'], [data-menu-placement^='right']) & {
-    margin-top: 4px;
   }
 }

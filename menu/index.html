@@ -1,3 +1,5 @@
+<!-- biome-ignore-all lint/a11y/noNoninteractiveElementToInteractiveRole: menu -->
+<!-- biome-ignore-all lint/a11y/useSemanticElements: menu -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -94,7 +96,7 @@
       <li role="none"><a href="#anchor" role="menuitem">Sit</a></li>
     </ul>
   </div>
-  <!-- div data-menu>
+  <div data-menu>
     <ul role="menu">
       <li role="none"><button role="menuitem" type="button">Lorem</button></li>
       <li role="none"><button role="menuitem" type="button">Ipsum</button>
@@ -148,7 +150,7 @@
       <li role="none"><a href="#anchor" role="menuitem">Adipiscing</a></li>
       <li role="none"><a href="#anchor" role="menuitem" tabindex="-1">Elit (disabled)</a></li>
     </ul>
-  </div -->
+  </div>
 </div>
 <div class="spacer"></div>
 <div class="spacer"></div>
@@ -244,7 +246,7 @@
       <li role="none"><a href="#anchor" role="menuitem">Sit</a></li>
     </ul>
   </div>
-  <!-- div data-menu>
+  <div data-menu>
     <ul role="menu">
       <li role="none"><button role="menuitem" type="button">Lorem</button></li>
       <li role="none"><button role="menuitem" type="button">Ipsum</button>
@@ -298,12 +300,12 @@
       <li role="none"><a href="#anchor" role="menuitem">Adipiscing</a></li>
       <li role="none"><a href="#anchor" role="menuitem" tabindex="-1">Elit (disabled)</a></li>
     </ul>
-  </div -->
+  </div>
 </div>
 <div class="spacer"></div>
 <button class="cleanup-or-destroy" type="button">Destroy all menus</button>
 <script type="module">
-import Menu, { flip, offset, shift } from 'https://esm.sh/@y14e/menu';
+import { flip, Menu, offset, shift } from 'https://esm.sh/@y14e/accordion';
 
 const menus = [];
 const options = {
