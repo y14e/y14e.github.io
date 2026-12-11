@@ -11,12 +11,12 @@ function detectMachineTranslation() {
   if (!title) {
     throw new Error("Missing <title> element");
   }
-  const language = new Intl.Locale(navigator.language).language;
+  const { language } = new Intl.Locale(navigator.language);
   const strategies = [
     {
       attribute: "class",
       element: root,
-      test: () => [...root.classList].some((c) => /translated-(ltr|rtl)/.test(c))
+      test: () => [...root.classList].some((v) => /translated-(ltr|rtl)/.test(v))
     },
     {
       attribute: "_msttexthash",
@@ -31,21 +31,15 @@ function detectMachineTranslation() {
   ];
   const map = /* @__PURE__ */ new Map();
   for (const { attribute, element } of strategies) {
-    (map.get(element) ?? map.set(element, /* @__PURE__ */ new Set()).get(element))?.add(attribute);
+    map.getOrInsertComputed(element, () => /* @__PURE__ */ new Set()).add(attribute);
   }
-  let timer;
   function onMutate() {
-    if (timer !== void 0) {
+    if (!strategies.some((v) => v.test())) {
       return;
     }
-    timer = requestAnimationFrame(() => {
-      if (!strategies.some((s) => s.test())) {
-        return;
-      }
-      window.dispatchEvent(new CustomEvent("machinetranslationdetected"));
-      observer?.disconnect();
-      observer = null;
-    });
+    window.dispatchEvent(new CustomEvent("machinetranslationdetected"));
+    observer?.disconnect();
+    observer = null;
   }
   let observer = new MutationObserver(onMutate);
   for (const [element, attributes] of map) {
@@ -55,10 +49,6 @@ function detectMachineTranslation() {
   return () => {
     observer?.disconnect();
     observer = null;
-    if (timer !== void 0) {
-      cancelAnimationFrame(timer);
-      timer = void 0;
-    }
     map.clear();
     isInitialized = false;
   };
