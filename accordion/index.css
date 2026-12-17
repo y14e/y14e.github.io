@@ -49,6 +49,12 @@
   }
 }
 
-:has(> [data-accordion-trigger]) + * > * {
-  padding: 3.2rem;
+:has(> [data-accordion-trigger]) + * {
+  --accordion-content-height: auto;
+  block-size: var(--accordion-content-height, auto);
+  overflow: clip;
+  transition: block-size 300ms ease;
+  & > * {
+    padding: 3.2rem;
+  }
 }
