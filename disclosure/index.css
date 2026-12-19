@@ -46,6 +46,7 @@ summary {
   &[tabindex="-1"] {
     background-color: transparent;
     color: rgb(0, 0, 0, 0.35);
+    pointer-events: none;
   }
   details:not(:is([data-disclosure-open], [open])) > &:hover {
     background-color: rgb(0 0 0 / 0.2);
