@@ -53,7 +53,7 @@
   --accordion-content-height: auto;
   block-size: var(--accordion-content-height, auto);
   overflow: clip;
-  transition: block-size 1000ms ease;
+  transition: block-size 0.3s;
   & > * {
     padding: 3.2rem;
   }
