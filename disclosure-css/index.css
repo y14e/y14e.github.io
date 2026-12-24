@@ -1,9 +1,9 @@
-@import '//y14e.github.io/common/stylesheets/common.css';
+@import "//y14e.github.io/common/stylesheets/common.css";
 
 details {
+  overflow: hidden;
   background-color: rgb(0 0 0 / 0.1);
   border-radius: 0.4rem;
-  overflow: hidden;
   @supports selector(::details-content) {
     &::details-content {
       height: 0;
@@ -24,41 +24,42 @@ details {
     margin-top: 1.6rem;
   }
 }
+
 summary {
-  align-items: center;
-  background-color: rgb(0 0 0 / 0.1);
-  cursor: pointer;
-  display: flex;
-  font-weight: bold;
-  justify-content: space-between;
-  outline-offset: -2px;
-  padding: 1.6rem;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  outline-offset: -2px;
+  background-color: rgb(0 0 0 / 0.1);
   transition-duration: 0.3s;
   transition-property: background-color, color;
-  user-select: none;
   &::-webkit-details-marker {
     display: none;
   }
   &::after {
+    width: 1.6rem;
     aspect-ratio: 1;
+    content: "";
     background-color: currentColor;
     clip-path: polygon(0 25%, 15% 25%, 50% 60%, 85% 25%, 100% 25%, 50% 75%);
-    content: '';
     transition: 0.3s rotate;
-    width: 1.6rem;
   }
-  details[open] > &:not([tabindex='-1']) {
-    background-color: #000;
+  details[open] > &:not([tabindex="-1"]) {
     color: #fff;
+    background-color: #000;
     &::after {
       rotate: 180deg;
     }
   }
-  details > &[tabindex='-1'] {
-    background-color: transparent;
+  details > &[tabindex="-1"] {
     color: rgb(0, 0, 0, 0.35);
     pointer-events: none;
+    background-color: transparent;
   }
   details:not([open]) > &:hover {
     background-color: rgb(0 0 0 / 0.2);
