@@ -14,11 +14,11 @@
     <button role="tab" type="button">Tab</button>
     <span data-tabs-indicator></span>
   </div>
-  <div>
+  <div data-tabs-content>
     <div role="tabpanel">
       1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
     </div>
-    <div hidden role="tabpanel">
+    <div data-disabled hidden role="tabpanel">
       Disabled Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
     </div>
     <div hidden="until-found" role="tabpanel">
@@ -30,7 +30,7 @@
           <button role="tab" type="button">Tab</button>
           <span data-tabs-indicator></span>
         </div>
-        <div>
+        <div data-tabs-content>
           <div role="tabpanel">
             1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
           </div>
@@ -46,7 +46,7 @@
                 <button role="tab" type="button">Tab</button>
                 <span data-tabs-indicator></span>
               </div>
-              <div>
+              <div data-tabs-content>
                 <div hidden="until-found" role="tabpanel">
                   1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                 </div>
@@ -95,7 +95,7 @@
     <button aria-selected="true" role="tab" type="button">Manual tab</button>
     <span data-tabs-indicator></span>
   </div>
-  <div>
+  <div data-tabs-content>
     <div hidden="until-found" role="tabpanel">
       1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
     </div>
@@ -127,7 +127,7 @@
     <span data-tabs-indicator></span>
   </div>
   <div>
-    <div>
+    <div data-tabs-content>
       <div role="tabpanel">
         1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       </div>
@@ -147,7 +147,7 @@
             <span data-tabs-indicator></span>
           </div>
           <div>
-            <div>
+            <div data-tabs-content>
               <div role="tabpanel">
                 1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
               </div>
@@ -180,9 +180,7 @@ document.querySelectorAll('[data-tabs="manual"]').forEach((element) => {
 });
 
 document.querySelectorAll('[data-tabs="vertical"]').forEach((element) => {
-  tabs.push(new Tabs(element, {
-    selector: { content: '[role="tablist"] + * > *' },
-  }));
+  tabs.push(new Tabs(element));
 });
 
 const destroy = document.querySelector('.cleanup-or-destroy');
