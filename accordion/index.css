@@ -40,11 +40,11 @@
       rotate: 180deg;
     }
   }
-  &:is([disabled], [tabindex="-1"]) {
+  &[disabled] {
     color: rgb(0, 0, 0, 0.35);
     background-color: transparent;
   }
-  &:not([aria-expanded="true"], [disabled], [tabindex="-1"]):hover {
+  &:not([aria-expanded="true"], [disabled]):hover {
     background-color: rgb(0 0 0 / 0.2);
   }
 }
