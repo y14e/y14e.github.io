@@ -36,8 +36,10 @@ summary {
     clip-path: polygon(0 25%, 15% 25%, 50% 60%, 85% 25%, 100% 25%, 50% 75%);
     transition: 0.3s rotate;
   }
-  [data-disclosure-initialized] > details[data-open] > &,
-  [data-disclosure]:not([data-disclosure-initialized]) > details[open] > & {
+  :where([data-disclosure-initialized]) > details[data-open] > &,
+  :where([data-disclosure]:not([data-disclosure-initialized]))
+    > details[open]
+    > & {
     color: #fff;
     background-color: #000;
     &::after {
@@ -49,7 +51,7 @@ summary {
     pointer-events: none;
     background-color: transparent;
   }
-  details:not(:is([data-open], [open])) > &:hover {
+  details:not([data-open], [open]) > &:hover {
     background-color: rgb(0 0 0 / 0.2);
   }
   & + * {
