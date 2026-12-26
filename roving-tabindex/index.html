@@ -12,7 +12,22 @@
     <a href="#">Link</a>
     <button type="button">Apple</button>
     <button type="button">Avocado</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
+    <button type="button">Banana</button>
+    <a href="#">Link</a>
+    <button type="button">Blueberry</button>
+    <button type="button">Cherry</button>
+  </div>
+  <p><button class="cleanup-or-destroy" type="button">Cleanup this roving</button></p>
+</div>
+<div class="spacer"></div>
+<div class="stack" dir="rtl">
+  <p>RTL / direction: 'horizontal' / typeahead: true / wrap: true</p>
+  <div class="buttons -horizontal" id="rtl-horizontal-typeahead-wrap">
+    <a href="#">Link</a>
+    <button type="button">Apple</button>
+    <button type="button">Avocado</button>
+    <button disabled type="button">Disabled</button>
     <button type="button">Banana</button>
     <a href="#">Link</a>
     <button type="button">Blueberry</button>
@@ -27,7 +42,7 @@
     <a href="#">Link</a>
     <button type="button">Apple</button>
     <button type="button">Avocado</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
     <button type="button">Banana</button>
     <a href="#">Link</a>
     <button type="button">Blueberry</button>
@@ -41,17 +56,37 @@
   <div class="buttons -grid" id="grid-wrap">
     <button type="button">Cell</button>
     <button type="button">Cell</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
     <button type="button">Cell</button>
     <button type="button">Cell</button>
     <button type="button">Cell</button>
     <button type="button">Cell</button>
     <button type="button">Cell</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
     <button type="button">Cell</button>
     <button type="button">Cell</button>
     <button type="button">Cell</button>
     <button type="button">Cell</button>
+  </div>
+  <p><button class="cleanup-or-destroy" type="button">Cleanup this roving</button></p>
+</div>
+<div class="spacer"></div>
+<div class="stack" dir="rtl">
+  <p>RTL / direction: 'grid' / wrap: true</p>
+  <div class="buttons -grid" id="rtl-grid-wrap">
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
+    <button disabled type="button">غير معطّل</button>
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
+    <button disabled type="button">غير معطّل</button>
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
+    <button type="button">خلية</button>
   </div>
   <p><button class="cleanup-or-destroy" type="button">Cleanup this roving</button></p>
 </div>
@@ -62,7 +97,7 @@
     <a href="#">Link</a>
     <button class="pink" type="button">Apple</button>
     <button class="pink" type="button">Avocado</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
     <button class="pink" type="button">Banana</button>
     <a href="#">Link</a>
     <button type="button">Blueberry</button>
@@ -77,7 +112,7 @@
     <a href="#">Link</a>
     <button type="button">Apple</button>
     <button type="button">Avocado</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
     <button type="button">Banana</button>
     <a href="#">Link</a>
     <button type="button">Blueberry</button>
@@ -92,7 +127,7 @@
     <a href="#">Link</a>
     <button type="button">Apple</button>
     <button type="button">Avocado</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
     <button type="button">Banana</button>
     <a href="#">Link</a>
     <button type="button">Blueberry</button>
@@ -107,7 +142,7 @@
     <a href="#">Link</a>
     <button type="button">Apple</button>
     <button type="button">Avocado</button>
-    <button disabled type="button" >Disabled</button>
+    <button disabled type="button">Disabled</button>
     <button type="button">Banana</button>
     <a href="#">Link</a>
     <button type="button">Blueberry</button>
@@ -124,12 +159,21 @@ cleanups.push(createRovingTabIndex(document.getElementById('horizontal-typeahead
   typeahead: true,
   wrap: true,
 }));
+cleanups.push(createRovingTabIndex(document.getElementById('rtl-horizontal-typeahead-wrap'), {
+  direction: 'horizontal',
+  typeahead: true,
+  wrap: true,
+}));
 cleanups.push(createRovingTabIndex(document.getElementById('vertical-typeahead-wrap'), {
   direction: 'vertical',
   typeahead: true,
   wrap: true,
 }));
 cleanups.push(createRovingTabIndex(document.getElementById('grid-wrap'), {
+  direction: 'grid',
+  wrap: true,
+}));
+cleanups.push(createRovingTabIndex(document.getElementById('rtl-grid-wrap'), {
   direction: 'grid',
   wrap: true,
 }));
