@@ -1,4 +1,4 @@
-@import '//y14e.github.io/common/stylesheets/common.css';
+@import "//y14e.github.io/common/stylesheets/common.css";
 
 .stack {
   display: flex;
@@ -7,65 +7,77 @@
 }
 
 .buttons {
-  align-items: center;
   gap: 1.6rem;
+  align-items: center;
+
   &:not(.-grid) {
     display: flex;
     flex-wrap: wrap;
   }
+
   &.-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     width: fit-content;
   }
+
   &.-vertical {
-    align-items: start;
     flex-direction: column;
+    align-items: start;
   }
+
   :is(a, button) {
-    border-radius: 0.4rem;
+    position: relative;
+    width: fit-content;
+    padding: 0.8rem 1.6rem;
     font-weight: bold;
     outline-offset: -2px;
-    padding: 0.8rem 1.6rem;
-    position: relative;
+    border-radius: 0.4rem;
     transition: 0.3s background-color;
-    width: fit-content;
+
     &[aria-keyshortcuts]::after {
+      position: absolute;
+      inset-inline-end: -0.4rem;
+      top: -0.4rem;
+      padding: 0.4rem 0.4rem 0.6rem;
+      font-size: 1rem;
+      line-height: 1;
+      color: #000;
+      content: attr(aria-keyshortcuts);
       background-color: #fff;
       border-radius: 0.2rem;
       box-shadow:
         0 -0.2rem 0 0.1rem rgb(0 0 0 / 0.15) inset,
         0 0 0 0.1rem rgb(0 0 0 / 0.2),
         0 0.1rem 0.3rem rgb(0 0 0 / 0.2);
-      color: #000;
-      content: attr(aria-keyshortcuts);
-      font-size: 1rem;
-      line-height: 1;
-      padding: 0.4rem 0.4rem 0.6rem;
-      position: absolute;
-      right: -0.4rem;
-      top: -0.4rem;
     }
+
     &[disabled] {
-      background-color: rgb(0 0 0 / 0.1);
       color: rgb(0 0 0 / 0.35);
+      background-color: rgb(0 0 0 / 0.1);
     }
+
     &:not([disabled]):hover {
       background-color: rgb(0 0 0 / 0.3);
     }
+
     .buttons.-grid & {
       width: 100%;
     }
   }
+
   a {
     text-decoration: underline;
     text-underline-offset: 0.2rem;
   }
+
   button {
     background-color: rgb(0 0 0 / 0.2);
+
     &.pink:not([disabled]) {
-      background-color: #c69;
       color: #fff;
+      background-color: #c69;
+
       &:hover {
         background-color: #936;
       }
