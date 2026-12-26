@@ -26,6 +26,7 @@
 
 /* tab */
 [role="tab"] {
+  position: relative;
   display: block;
   padding: 1.6rem;
   background-color: rgb(0 0 0 / 0.2);
@@ -160,12 +161,7 @@
 /* indicator */
 [data-tabs-indicator] {
   position: absolute;
-  width: var(--tabs-active-tab-width);
-  height: var(--tabs-active-tab-height);
   transition: all 0.3s;
-  [data-tabs]:not([data-tabs-initialized]) :where(&) {
-    display: none;
-  }
   &::before {
     display: block;
     width: 100%;
@@ -175,7 +171,8 @@
 }
 [data-tabs]:not([data-tabs="vertical"]) > [role="tablist"] {
   [data-tabs-indicator] {
-    left: var(--tabs-active-tab-left);
+    left: 0;
+    width: 100%;
     height: var(--a);
     padding-inline: calc(0.8rem + var(--r2));
     &::before {
@@ -188,6 +185,10 @@
         #0000
       );
     }
+    :not([role="tab"]) > & {
+      left: calc(var(--tabs-active-tab-left) + var(--r2));
+      width: calc(var(--tabs-active-tab-width) - var(--r2) * 2);
+    }
   }
   &:has(+ div) [data-tabs-indicator] {
     bottom: 0;
@@ -198,8 +199,9 @@
 }
 [data-tabs="vertical"] > [role="tablist"] {
   [data-tabs-indicator] {
-    top: var(--tabs-active-tab-top);
+    top: 0;
     width: var(--a);
+    height: 100%;
     padding-block: calc(0.8rem + var(--r2));
     &::before {
       background-image: linear-gradient(
@@ -210,6 +212,10 @@
         #f96 50%,
         #0000
       );
+    }
+    :not([role="tab"]) > & {
+      top: calc(var(--tabs-active-tab-top) + var(--r2));
+      height: calc(var(--tabs-active-tab-height) - var(--r2) * 2);
     }
   }
   &:has(+ div) [data-tabs-indicator] {
