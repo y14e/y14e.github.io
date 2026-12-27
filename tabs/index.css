@@ -161,6 +161,7 @@
 /* indicator */
 [data-tabs-indicator] {
   position: absolute;
+  z-index: 1;
   transition: all 0.3s;
   &::before {
     display: block;
