@@ -161,16 +161,8 @@ import { Tabs } from 'https://esm.sh/@y14e/tabs';
 
 const tabs = [];
 
-for (const element of document.querySelectorAll('[data-tabs]:not(:is([data-tabs="manual"], [data-tabs="vertical"]))')) {
-  tabs.push(new Tabs(element));
-}
-
-for (const element of document.querySelectorAll('[data-tabs="manual"]')) {
-  tabs.push(new Tabs(element, { manual: true }));
-}
-
-for (const element of document.querySelectorAll('[data-tabs="vertical"]')) {
-  tabs.push(new Tabs(element));
+for (const element of document.querySelectorAll('[data-tabs]')) {
+  tabs.push(new Tabs(element, { manual: element.getAttribute('data-tabs') === 'manual' }));
 }
 
 const destroy = document.querySelector('.cleanup-or-destroy');
