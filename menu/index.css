@@ -1,107 +1,111 @@
 @import "//y14e.github.io/common/stylesheets/common.css";
 
 .menu {
-  align-items: start;
   display: flex;
   flex-wrap: wrap;
   gap: 1.6rem;
-  /*
-  transition: 0.3s filter;
-  :has([data-portal-sentinel]) & {
-    filter: blur(4px);
-  }
-  */
+  align-items: start;
 }
 
 [data-menu] {
   &[data-menu-focus-within] {
-    border-radius: 0.4rem;
-    outline-style: solid;
     outline-width: 2px;
+    outline-style: solid;
+    border-radius: 0.4rem;
   }
 }
 
 [data-menu-trigger] {
+  display: flex;
+  gap: 0.8rem;
   align-items: center;
+  padding: 0.8rem 1.6rem;
+  font-weight: bold;
+  outline-offset: -2px;
   background-color: rgb(0 0 0 / 0.2);
   border-radius: 0.4rem;
-  display: flex;
-  font-weight: bold;
-  gap: 0.8rem;
-  outline-offset: -2px;
-  padding: 0.8rem 1.6rem;
   transition-duration: 0.3s;
   transition-property: background-color, color;
   &::after {
+    width: 1rem;
     aspect-ratio: 1;
+    content: "";
     background-color: currentColor;
     clip-path: polygon(0 30%, 25% 30%, 50% 55%, 75% 30%, 100% 30%, 50% 80%);
-    content: "";
-    width: 1rem;
   }
   &[aria-expanded="true"] {
-    background-color: #000;
     color: #fff;
+    background-color: #000;
   }
-  &:is([disabled], [tabindex="-1"]) {
-    background-color: rgb(0 0 0 / 0.1);
+  &:is([disabled]) {
     color: rgb(0 0 0 / 0.35);
+    background-color: rgb(0 0 0 / 0.1);
   }
-  &:not([aria-expanded="true"]):hover {
+  &:not([aria-expanded="true"], [disabled]):hover {
     background-color: rgb(0 0 0 / 0.3);
   }
 }
 
 [role="menu"] {
+  padding: 0.4rem;
+  margin: 0;
+  overflow: visible;
+  white-space: nowrap;
   background-color: #fff;
   border-radius: 0.4rem;
   box-shadow:
     0 0 0.2rem rgb(0 0 0 / 0.1),
     0 0.4rem 0.8rem rgb(0 0 0 / 0.2);
-  padding: 0.4rem;
-  white-space: nowrap;
-  :is([data-menu-trigger], [aria-haspopup]) + &,
-  &[data-portaled] {
-    display: none;
-    position: absolute;
-    transition: 0.3s transform cubic-bezier(0.33, 1, 0.68, 1);
-    z-index: calc(infinity);
+  transform-origin: var(--menu-list-transform-origin);
+  transition-duration: 0.3s;
+  transition-property: opacity, transform;
+  :is([data-menu-trigger] + &, & &) {
+    &:not([popover]) {
+      display: none;
+    }
   }
-  &:not([data-menu-open]):not([data-menu] > &) {
+  &:popover-open {
+    opacity: 1;
+    transform: scale(1);
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+  &[data-portaled]:not([data-open]) {
+    opacity: 0;
     transform: scale(0.9);
-  }
-  & & {
-    display: none;
   }
 }
 
 [role^="menuitem"] {
-  border-radius: 0.4rem;
-  cursor: pointer;
-  display: block;
-  outline-offset: -2px;
-  padding: 0.8rem 1.6rem;
   position: relative;
-  transition: 0.3s background-color;
-  width: 100%;
   z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1.6rem;
+  cursor: pointer;
+  outline-offset: -2px;
+  border-radius: 0.4rem;
+  transition: 0.3s background-color;
   &[aria-haspopup] {
-    align-items: center;
+    position: relative;
     display: flex;
     gap: 0.8rem;
+    align-items: center;
     justify-content: space-between;
     padding: 0.8rem 1.6rem;
-    position: relative;
     &::after {
+      width: 1rem;
       aspect-ratio: 1;
+      content: "";
       background-color: currentColor;
       clip-path: polygon(30% 0%, 80% 50%, 30% 100%, 30% 75%, 55% 50%, 30% 25%);
-      content: "";
-      width: 1rem;
     }
   }
-  &:is([data-menu-disabled], [disabled]) {
+  &:is([data-disabled], [disabled]) {
     color: rgb(0 0 0 / 0.35);
+    pointer-events: none;
   }
   &:hover {
     background-color: rgb(0 0 0 / 0.1);
@@ -112,15 +116,15 @@
 }
 
 :is([role="menuitemcheckbox"], [role="menuitemradio"]) {
-  align-items: center;
   display: flex;
   gap: 0.8rem;
+  align-items: center;
   &::before {
-    aspect-ratio: 1;
-    background-color: currentColor;
-    content: "";
-    opacity: 0;
     width: 1rem;
+    aspect-ratio: 1;
+    content: "";
+    background-color: currentColor;
+    opacity: 0;
   }
   &[aria-checked="true"]::before {
     opacity: 1;
@@ -145,24 +149,24 @@
 }
 
 hr {
-  background-color: rgb(0 0 0 / 0.1);
-  border: 0;
   height: 0.1rem;
   margin: 0.8rem 1.6rem;
+  background-color: rgb(0 0 0 / 0.1);
+  border: 0;
 }
 
 [data-menu-arrow] {
-  aspect-ratio: 1;
-  background-color: #fff;
-  box-shadow: -0.1rem -0.1rem 0.1rem rgb(0 0 0 / 0.1);
   position: absolute;
   visibility: hidden;
   width: 0.8rem;
+  aspect-ratio: 1;
+  background-color: #fff;
+  box-shadow: -0.1rem -0.1rem 0.1rem rgb(0 0 0 / 0.1);
   :is([data-menu-trigger], [aria-haspopup]) + * > &,
   [data-portaled] > & {
     visibility: visible;
   }
-  [data-menu-placement^="top"] & {
+  [data-placement^="top"] & {
     box-shadow: -0.1rem -0.1rem 0.1rem rgb(0 0 0 / 0.2);
   }
 }
