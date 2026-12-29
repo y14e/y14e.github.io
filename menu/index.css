@@ -61,6 +61,7 @@
   transition-property: opacity, transform;
   :is([data-menu-trigger] + &, & &) {
     &:not([popover]) {
+      position: absolute;
       display: none;
     }
   }
@@ -72,7 +73,7 @@
       transform: scale(0.9);
     }
   }
-  &[data-portaled]:not([data-open]) {
+  &[popover]:not([data-open]) {
     opacity: 0;
     transform: scale(0.9);
   }
