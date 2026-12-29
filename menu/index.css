@@ -61,9 +61,11 @@
   transition-property: opacity, transform;
   :is([data-menu-trigger] + &, & &) {
     &:not([popover]) {
-      position: absolute;
       display: none;
     }
+  }
+  &[popover] {
+    position: absolute;
   }
   &:popover-open {
     opacity: 1;
