@@ -56,7 +56,7 @@
   box-shadow:
     0 0 0.2rem rgb(0 0 0 / 0.1),
     0 0.4rem 0.8rem rgb(0 0 0 / 0.2);
-  transform-origin: var(--menu-list-transform-origin);
+  transform-origin: var(--menu-popover-transform-origin);
   transition-duration: 0.3s;
   transition-property: opacity, transform;
   :is([data-menu-trigger] + &, & &) {
