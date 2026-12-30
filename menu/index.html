@@ -340,10 +340,7 @@ document.querySelectorAll('[data-menu]').forEach((element) => {
 const destroy = document.querySelector('.cleanup-or-destroy');
 
 destroy.addEventListener('click', () => {
-  menus.forEach((menu) => {
-    menu.destroy();
-  });
-
+  menus.map((v) => v.destroy());
   destroy.disabled = true;
   destroy.textContent = 'Destroyed';
 });
