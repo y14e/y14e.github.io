@@ -168,7 +168,7 @@ for (const element of document.querySelectorAll('[data-tabs]')) {
 const destroy = document.querySelector('.cleanup-or-destroy');
 
 destroy.addEventListener('click', () => {
-  tabs.map((v) => v.destroy());
+  tabs.forEach((v) => v.destroy());
   destroy.disabled = true;
   destroy.textContent = 'Destroyed';
 });
