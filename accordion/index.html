@@ -167,10 +167,7 @@ document.querySelectorAll('[data-accordion]').forEach((element) => {
 const destroy = document.querySelector('.cleanup-or-destroy');
 
 destroy.addEventListener('click', () => {
-  accordions.forEach((accordion) => {
-    accordion.destroy();
-  });
-
+  accordions.forEach((v) => v.destroy());
   destroy.disabled = true;
   destroy.textContent = 'Destroyed';
 });
