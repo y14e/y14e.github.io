@@ -160,17 +160,14 @@ import { Disclosure } from 'https://esm.sh/@y14e/disclosure';
 
 const disclosures = [];
 
-document.querySelectorAll('[data-disclosure]').forEach((element) => {
+for (const element of document.querySelectorAll('[data-disclosure]')) {
   disclosures.push(new Disclosure(element));
-});
+}
 
 const destroy = document.querySelector('.cleanup-or-destroy');
 
 destroy.addEventListener('click', () => {
-  disclosures.forEach((disclosure) => {
-    disclosure.destroy();
-  });
-
+  disclosures.forEach((v) => v.destroy());
   destroy.disabled = true;
   destroy.textContent = 'Destroyed';
 });
